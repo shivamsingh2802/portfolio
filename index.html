@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shivam Singh — Portfolio (Animated)</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#071028; --card:#0f1724; --muted:#bcd3ff;
+      --accent1:#5b8bff; --accent2:#2ec7ff; --glass: rgba(255,255,255,0.035);
+      --radius:14px; --text:#e6eef8;
+      --shirt-color: rgba(40,60,100,0.55); /* default navy overlay */
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg), #081029 120%);
+      color:var(--text); -webkit-font-smoothing:antialiased;
+      padding:18px;
+    }
+    .wrap{max-width:1000px;margin:12px auto;padding:12px}
+
+    /* HERO */
+    header.hero{
+      display:grid; grid-template-columns:1fr 340px; gap:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:22px; border:1px solid rgba(255,255,255,0.03);
+      position:relative; overflow:hidden;
+    }
+
+    .intro h1{ font-family:"Playfair Display",Georgia,serif; font-size:34px; margin-bottom:6px; color:#fff; }
+    .intro p.lead{ color:var(--muted); margin-bottom:10px; font-size:15px }
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip{background:var(--glass);padding:7px 10px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    /* avatar card and shirt overlay */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:12px; padding:14px; display:flex;flex-direction:column;align-items:center;gap:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{transform:translateY(-8px); box-shadow:0 28px 60px rgba(0,0,0,0.6)}
+    .avatar-wrap{position:relative;width:160px;height:160px;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,0.06);background:linear-gradient(180deg,#0b1a2b,#082035)}
+    img.avatar{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .4s ease}
+    img.avatar.float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* animated shirt overlay: covers lower half and can change color */
+    .shirt-overlay{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:54%; /* covers chest area */
+      background: linear-gradient(180deg, rgba(0,0,0,0.05), var(--shirt-color));
+      transform: translateY(120%); /* hidden by default */
+      transition:transform .45s cubic-bezier(.2,.9,.3,1), opacity .3s;
+      opacity:0.98;
+      pointer-events:none;
+      mix-blend-mode:overlay;
+    }
+    .avatar-wrap.show-shirt .shirt-overlay{ transform: translateY(0%); }
+
+    /* subtle diagonal fold effect */
+    .shirt-overlay::after{
+      content:"";
+      position:absolute;left:0;right:0;top:12%;height:18%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+      transform:skewY(-6deg);
+      opacity:0.12;
+    }
+
+    .shirt-controls{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .shirt-btn{padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer;transition:transform .12s}
+    .shirt-btn:active{transform:scale(.97)}
+    .shirt-swatch{width:18px;height:18px;border-radius:4px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 4px 10px rgba(0,0,0,0.4)}
+
+    .name{font-weight:700;font-family:"Playfair Display",Georgia,serif;font-size:18px}
+    .role{font-size:13px;color:var(--muted)}
+
+    /* buttons */
+    .buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      position:relative;padding:10px 14px;border-radius:12px;font-weight:700;border:none;cursor:pointer;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#04102a; overflow:hidden;
+      transition:transform .14s cubic-bezier(.2,.9,.2,1), box-shadow .14s ease;
+      box-shadow:0 8px 24px rgba(91,139,255,0.06);
+    }
+    .btn.secondary{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+    .btn:hover{transform:translateY(-6px); box-shadow:0 22px 48px rgba(46,199,255,0.08)}
+    .btn:active{transform:translateY(-2px) scale(.995)}
+    .pulse{animation:pulse 2.6s infinite;}
+    @keyframes pulse{0%{box-shadow:0 6px 18px rgba(46,199,255,0.04)}50%{box-shadow:0 24px 54px rgba(46,199,255,0.06)}100%{box-shadow:0 6px 18px rgba(46,199,255,0.04)}}
+
+    .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,0.16);animation:ripple 0.6s linear;pointer-events:none}
+    @keyframes ripple{to{transform:scale(6);opacity:0}}
+
+    /* sections */
+    .sections{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card-section{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .section-title{font-family:"Playfair Display",Georgia,serif;font-size:18px;color:#fff;margin-bottom:12px}
+    .project{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-radius:10px;background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* skill bars */
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:999px;transition:width 1s ease}
+
+    /* contact */
+    form.contact{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.05);padding:10px;border-radius:10px;color:inherit}
+    .small{flex:1}
+
+    /* toast */
+    .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(6px);bottom:24px;background:#061125;padding:12px 18px;border-radius:10px;color:var(--muted);box-shadow:0 8px 26px rgba(4,8,18,0.6);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+
+    /* responsive */
+    @media (max-width:980px){
+      header.hero{grid-template-columns:1fr; padding:16px}
+      .sections{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      img.avatar{width:110px;height:110px}
+      .intro h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" role="banner" aria-label="Hero">
+      <div class="intro">
+        <h1>Shivam Singh</h1>
+        <p class="lead">BCA student • Front-end web developer. I build practical websites and apps — I prefer creating useful projects over teaching. Third Semester.</p>
+
+        <div class="chips" aria-hidden>
+          <div class="chip">HTML</div><div class="chip">CSS</div><div class="chip">JavaScript</div>
+          <div class="chip">React JS</div><div class="chip">PowerPoint</div><div class="chip">Excel</div>
+        </div>
+
+        <div class="buttons" style="margin-top:12px">
+          <button class="btn pulse" id="btnProjects">View Projects</button>
+          <button class="btn secondary" id="btnContact">Contact</button>
+          <a class="btn secondary" id="btnWhats" href="https://wa.me/918490833627?text=Hi%20Shivam%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card" aria-label="Profile card">
+        <div class="avatar-wrap" id="avatarWrap" tabindex="0" aria-hidden="false">
+          <img src="my photo.jpg" alt="Shivam" class="avatar float" id="avatarImg">
+          <div class="shirt-overlay" id="shirtOverlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="name">Shivam Singh</div>
+        <div class="role">Student • Web Developer</div>
+
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn" id="btnHire">Hire / Contact</button>
+          <a class="btn secondary" href="mailto:shivamsingo96@email.com" id="btnEmail">Email</a>
+        </div>
+
+        <!-- shirt controls -->
+        <div class="shirt-controls" style="margin-top:10px">
+          <button class="shirt-btn" id="toggleShirt">Toggle Shirt</button>
+          <button class="shirt-btn" data-color="rgba(40,60,100,0.62)" title="Navy" aria-label="Navy shirt">
+            <span class="shirt-swatch" style="background:#203c64"></span>
+          </button>
+          <button class="shirt-btn" data-color="rgba(120,35,50,0.6)" title="Maroon" aria-label="Maroon shirt">
+            <span class="shirt-swatch" style="background:#7a2332"></span>
+          </button>
+          <button class="shirt-btn" data-color="rgba(220,220,220,0.32)" title="Classic white" aria-label="White shirt">
+            <span class="shirt-swatch" style="background:#e9e9e9"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sections">
+      <main>
+        <section class="card-section" id="about">
+          <div class="section-title">About</div>
+          <p>I am Shivam Singh, a BCA student at C.K. Pithawala College of Commerce & Management (Third Semester). I enjoy building clean, usable websites and e-learning tools with HTML, CSS, JavaScript and React.</p>
+        </section>
+
+        <section class="card-section" id="projects" style="margin-top:12px">
+          <div class="section-title">Projects</div>
+
+          <article class="project">
+            <div>
+              <h4>I-Learning Website</h4>
+              <div style="font-size:13px;color:var(--muted)">E-learning platform with organized study materials. Built with HTML, CSS, JavaScript and React. I worked on UI, styling and interactivity.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end">
+              <div class="tag">HTML • CSS • React</div>
+              <div style="height:8px"></div>
+              <button class="btn" data-action="demo">Live demo</button>
+            </div>
+          </article>
+
+          <article class="project" style="margin-top:10px">
+            <div>
+              <h4>More Projects Coming</h4>
+              <div style="font-size:13px;color:var(--muted)">I keep building small apps and improving skills. Contact me to collaborate.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end">
+              <div class="tag">In progress</div>
+              <div style="height:8px"></div>
+              <button class="btn" data-action="contact">Contact</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="card-section" style="margin-top:12px">
+          <div class="section-title">Experience</div>
+          <div style="font-size:14px;color:var(--muted)"><strong>Cinepolis India</strong><br>Worked in operations: customer handling, coordination and communication.</div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="card-section">
+          <div class="section-title">Skills & Tools</div>
+          <div style="display:grid;gap:8px">
+            <div class="skill card" style="padding:10px">
+              <div style="display:flex;justify-content:space-between"><strong>HTML</strong><span>85%</span></div>
+              <div class="bar" style="margin-top:8px"><div class="fill" data-w="85%"></div></div>
+            </div>
+            <div class="skill card" style="padding:10px">
+              <div style="display:flex;justify-content:space-between"><strong>CSS</strong><span>80%</span></div>
+              <div class="bar" style="margin-top:8px"><div class="fill" data-w="80%"></div></div>
+            </div>
+            <div class="skill card" style="padding:10px">
+              <div style="display:flex;justify-content:space-between"><strong>JavaScript</strong><span>75%</span></div>
+              <div class="bar" style="margin-top:8px"><div class="fill" data-w="75%"></div></div>
+            </div>
+            <div class="skill card" style="padding:10px">
+              <div style="display:flex;justify-content:space-between"><strong>React JS</strong><span>70%</span></div>
+              <div class="bar" style="margin-top:8px"><div class="fill" data-w="70%"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card-section" style="margin-top:12px">
+          <div class="section-title">Contact</div>
+          <form class="contact" id="contactForm">
+            <input type="text" id="from_name" placeholder="Your name" required>
+            <input type="email" id="reply_to" placeholder="Your email" required>
+            <textarea id="message" rows="4" placeholder="Message (optional)"></textarea>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+              <button class="btn" type="submit">Send Message</button>
+              <button class="btn secondary" type="button" id="btnMail">Send by Email</button>
+              <a class="btn secondary" href="https://wa.me/918490833627?text=Hi%20Shivam%2C%20I%20want%20to%20talk" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+
+            <div style="font-size:13px;color:var(--muted);margin-top:10px">
+              Or reach: <a href="mailto:shivamsingo96@email.com" style="color:var(--muted)">
+              shivamsingo96@email.com</a>
+            </div>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <footer style="margin-top:14px; text-align:center; color:var(--muted); font-size:13px">
+      © 2025 Shivam Singh — Phone: 8490833627
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* helpers */
+    function showToast(msg, t=1800){
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), t);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // fill animation
+      document.querySelectorAll('.fill').forEach((el,i)=> {
+        const w = el.getAttribute('data-w') || '60%';
+        setTimeout(()=> el.style.width = w, 150 + i*120);
+      });
+
+      // ripple + extra micro animation on all .btn and anchors with .btn class
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', function(e){
+          // ripple
+          const rect = btn.getBoundingClientRect();
+          const dot = document.createElement('span'); dot.className = 'ripple';
+          const size = Math.max(rect.width, rect.height);
+          dot.style.width = dot.style.height = size + 'px';
+          dot.style.left = (e.clientX - rect.left - size/2) + 'px';
+          dot.style.top = (e.clientY - rect.top - size/2) + 'px';
+          btn.appendChild(dot); setTimeout(()=> dot.remove(), 700);
+
+          // small quick "pressed" visual
+          btn.animate([{ transform:'translateY(0px)' }, { transform:'translateY(-4px)' }, { transform:'translateY(0px)'}], { duration:260, easing:'ease-out' });
+        });
+      });
+
+      // main action buttons
+      const projectsBtn = document.getElementById('btnProjects');
+      const contactBtn = document.getElementById('btnContact');
+      const hireBtn = document.getElementById('btnHire');
+
+      projectsBtn && projectsBtn.addEventListener('click', ()=>{ document.getElementById('projects').scrollIntoView({behavior:'smooth'}); showToast('Opening projects...');});
+      contactBtn && contactBtn.addEventListener('click', ()=>{ document.getElementById('contactForm').scrollIntoView({behavior:'smooth'}); showToast('Opening contact form...');});
+      hireBtn && hireBtn.addEventListener('click', ()=>{ document.getElementById('contactForm').scrollIntoView({behavior:'smooth'}); showToast('Open contact — send a quick message');});
+
+      // demo & contact data-action
+      document.querySelectorAll('[data-action="demo"]').forEach(b => b.addEventListener('click', ()=> showToast('Demo not hosted — ask me to deploy it.')));
+      document.querySelectorAll('[data-action="contact"]').forEach(b => b.addEventListener('click', ()=> { document.getElementById('contactForm').scrollIntoView({behavior:'smooth'}); showToast('Opening contact...') }));
+
+      // contact form mail fallback
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('from_name').value.trim();
+        const email = document.getElementById('reply_to').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if(!name || !email){ showToast('Please enter name and email'); return; }
+        const subj = encodeURIComponent('Portfolio message from ' + name);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:shivamsingo96@email.com?subject=${subj}&body=${body}`;
+        showToast('Opening email app...');
+      });
+
+      document.getElementById('btnMail') && document.getElementById('btnMail').addEventListener('click', ()=>{
+        const name = document.getElementById('from_name').value.trim() || 'Hello';
+        const body = encodeURIComponent('Hi Shivam, I would like to talk about...');
+        window.location.href = `mailto:shivamsingo96@email.com?subject=${encodeURIComponent(name)}&body=${body}`;
+        showToast('Opening email app...');
+      });
+
+      // AVATAR MOVEMENT (parallax / tilt)
+      const avatarWrap = document.getElementById('avatarWrap');
+      const avatarImg = document.getElementById('avatarImg');
+      avatarWrap && avatarWrap.addEventListener('mousemove', (ev) => {
+        const rect = avatarWrap.getBoundingClientRect();
+        const x = (ev.clientX - rect.left) / rect.width - 0.5; // -0.5..0.5
+        const y = (ev.clientY - rect.top) / rect.height - 0.5;
+        // tilt + translate for a natural move
+        avatarImg.style.transform = `translate(${x * 6}px, ${y * -6}px) scale(1.02) rotate(${x * 3}deg)`;
+        // shirt overlay subtle shift too
+        const overlay = document.getElementById('shirtOverlay');
+        overlay && (overlay.style.transform = `translateY(${Math.max(0,  -y*6 )}%)`);
+      });
+      avatarWrap && avatarWrap.addEventListener('mouseleave', () => {
+        avatarImg.style.transform = '';
+        const overlay = document.getElementById('shirtOverlay'); overlay && (overlay.style.transform = '');
+      });
+
+      // click / keyboard on avatar wrap to toggle small bounce
+      avatarWrap && avatarWrap.addEventListener('click', ()=> {
+        avatarImg.animate([{ transform:'scale(1)' }, { transform:'scale(1.06)' }, { transform:'scale(1)' }], { duration:420, easing:'ease-out' });
+      });
+      avatarWrap && avatarWrap.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') avatarWrap.click(); });
+
+      // SHIRT controls: toggle & color buttons
+      const toggle = document.getElementById('toggleShirt');
+      const wrap = document.getElementById('avatarWrap');
+      const overlay = document.getElementById('shirtOverlay');
+
+      toggle && toggle.addEventListener('click', () => {
+        if(wrap.classList.contains('show-shirt')){
+          wrap.classList.remove('show-shirt');
+          showToast('Shirt overlay hidden');
+        } else {
+          wrap.classList.add('show-shirt');
+          showToast('Shirt overlay shown');
+        }
+      });
+
+      document.querySelectorAll('.shirt-btn[data-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.getAttribute('data-color');
+          document.documentElement.style.setProperty('--shirt-color', c);
+          // ensure overlay visible
+          if(!wrap.classList.contains('show-shirt')) wrap.classList.add('show-shirt');
+          showToast('Shirt color updated');
+        });
+      });
+
+      // small parallax blob on mouse move (page)
+      document.addEventListener('mousemove', (e) => {
+        const hero = document.querySelector('.hero');
+        if(!hero) return;
+        const blob = hero.querySelector('.blob');
+        if(!blob){
+          const b = document.createElement('div'); b.className='blob'; hero.appendChild(b); return;
+        }
+        const x = (e.clientX / window.innerWidth - 0.5) * 30;
+        const y = (e.clientY / window.innerHeight - 0.5) * 18;
+        blob.style.transform = `translate(${x}px, ${y}px) rotate(${x/6}deg)`;
+      });
+    });
+  </script>
+</body>
+</html>
